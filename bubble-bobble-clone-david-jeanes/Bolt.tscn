@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://3e0vybx5frd1"]
+
+[ext_resource type="Script" uid="uid://prgkimtae1xv" path="res://bolt.gd" id="1_v0n65"]
+[ext_resource type="Texture2D" uid="uid://dx7bq6bgawkc4" path="res://images/bolt00.png" id="2_8k3ww"]
+[ext_resource type="Texture2D" uid="uid://drimspw0yipdu" path="res://images/bolt01.png" id="3_6dfmq"]
+[ext_resource type="Texture2D" uid="uid://cipp4dy818wxi" path="res://images/bolt10.png" id="4_fksm2"]
+[ext_resource type="Texture2D" uid="uid://dibn7a4ir6juk" path="res://images/bolt11.png" id="5_bg30g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vsj14"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ta0fb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8k3ww")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6dfmq")
+}],
+"loop": true,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_fksm2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_bg30g")
+}],
+"loop": true,
+"name": &"right",
+"speed": 5.0
+}]
+
+[node name="Bolt" type="Area2D" unique_id=870967054]
+script = ExtResource("1_v0n65")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1086682284]
+shape = SubResource("RectangleShape2D_vsj14")
+
+[node name="Sprites" type="AnimatedSprite2D" parent="." unique_id=329410054]
+sprite_frames = SubResource("SpriteFrames_ta0fb")
+animation = &"right"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

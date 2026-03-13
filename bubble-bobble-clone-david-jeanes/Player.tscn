@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://c3n8hcsoptugs"]
+
+[ext_resource type="Script" uid="uid://boiis2tki4o5e" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://mit1eqfgvsoq" path="res://images/still.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://cfq4xc3m6oyyu" path="res://images/blow0.png" id="2_jatw7"]
+[ext_resource type="Texture2D" uid="uid://8ay5rmb1dpkt" path="res://images/jump0.png" id="3_l6ohk"]
+[ext_resource type="Texture2D" uid="uid://di7nflf1gp6gf" path="res://images/blow1.png" id="3_rv870"]
+[ext_resource type="Texture2D" uid="uid://blb3oreboe3i2" path="res://images/jump1.png" id="4_oudfo"]
+[ext_resource type="Texture2D" uid="uid://car24kftvgmx4" path="res://images/run00.png" id="5_d6rpx"]
+[ext_resource type="Texture2D" uid="uid://c78ftxf40d0jc" path="res://images/fall0.png" id="5_efikj"]
+[ext_resource type="Texture2D" uid="uid://csd4uadvusyn0" path="res://images/fall1.png" id="6_itxgx"]
+[ext_resource type="Texture2D" uid="uid://b0tg4lkyeudge" path="res://images/run01.png" id="6_r3kul"]
+[ext_resource type="Texture2D" uid="uid://cee0mcv4xswhd" path="res://images/run02.png" id="7_jatw7"]
+[ext_resource type="Texture2D" uid="uid://32akm8wbw8vl" path="res://images/run03.png" id="8_rv870"]
+[ext_resource type="Texture2D" uid="uid://wfibhcppda17" path="res://images/run10.png" id="9_efikj"]
+[ext_resource type="Texture2D" uid="uid://b6my87ufnjx3e" path="res://images/recoil0.png" id="9_itxgx"]
+[ext_resource type="Texture2D" uid="uid://gfj8bixu7pfn" path="res://images/recoil1.png" id="10_cgsek"]
+[ext_resource type="Texture2D" uid="uid://3tl2ygpk2cb0" path="res://images/run11.png" id="10_itxgx"]
+[ext_resource type="Texture2D" uid="uid://baoej31jjf66x" path="res://images/run12.png" id="11_cgsek"]
+[ext_resource type="Texture2D" uid="uid://ctxby4qcn3prn" path="res://images/run13.png" id="12_0pi4m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqtel"]
+size = Vector2(40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sg6sq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jatw7")
+}],
+"loop": true,
+"name": &"blow_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_rv870")
+}],
+"loop": true,
+"name": &"blow_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_efikj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_itxgx")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_l6ohk")
+}],
+"loop": true,
+"name": &"jump_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_oudfo")
+}],
+"loop": true,
+"name": &"jump_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_itxgx")
+}],
+"loop": true,
+"name": &"recoil_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_cgsek")
+}],
+"loop": true,
+"name": &"recoil_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_d6rpx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_r3kul")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jatw7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rv870")
+}],
+"loop": true,
+"name": &"run_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_efikj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_itxgx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_cgsek")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_0pi4m")
+}],
+"loop": true,
+"name": &"run_right",
+"speed": 5.0
+}]
+
+[sub_resource type="AudioStream" id="AudioStream_jatw7"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1138134319]
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1153695153]
+shape = SubResource("RectangleShape2D_hqtel")
+
+[node name="Sprites" type="AnimatedSprite2D" parent="." unique_id=659851271]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_sg6sq")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=415209970]
+stream = SubResource("AudioStream_jatw7")
+
+[node name="HurtTimer" type="Timer" parent="." unique_id=2011915723]
+wait_time = 0.6
+one_shot = true
+
+[connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]

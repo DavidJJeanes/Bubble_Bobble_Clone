@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://c7jkn0a67ak7d"]
+
+[ext_resource type="Script" uid="uid://ddripmbo23lf3" path="res://enemy.gd" id="1_52xpa"]
+[ext_resource type="Texture2D" uid="uid://vr0bou36qcd2" path="res://images/robot001.png" id="2_52xpa"]
+[ext_resource type="Texture2D" uid="uid://drjwtn6hb1nmf" path="res://images/robot002.png" id="3_jdgko"]
+[ext_resource type="Texture2D" uid="uid://bkoucj01s6wdh" path="res://images/robot003.png" id="4_j4qr3"]
+[ext_resource type="Texture2D" uid="uid://bsvn5pp4krify" path="res://images/robot011.png" id="6_2iwxp"]
+[ext_resource type="Texture2D" uid="uid://ciq2c3mk54fa5" path="res://images/robot004.png" id="6_j4qr3"]
+[ext_resource type="Texture2D" uid="uid://bd6h463gp8nwf" path="res://images/robot012.png" id="7_4v6dm"]
+[ext_resource type="Texture2D" uid="uid://cq3rju8uey2gs" path="res://images/robot013.png" id="8_2r3mv"]
+[ext_resource type="Texture2D" uid="uid://sa3hrwt3635m" path="res://images/robot005.png" id="10_2r3mv"]
+[ext_resource type="Texture2D" uid="uid://cs45r40noiplg" path="res://images/robot014.png" id="11_73x2u"]
+[ext_resource type="Texture2D" uid="uid://blvqwthllw5mt" path="res://images/robot006.png" id="11_jccr3"]
+[ext_resource type="Texture2D" uid="uid://cst1i4msiiue2" path="res://images/robot007.png" id="12_jd3y4"]
+[ext_resource type="Texture2D" uid="uid://7h8rjed8kg8i" path="res://images/robot015.png" id="13_h6feu"]
+[ext_resource type="Texture2D" uid="uid://cq743fxedpfgb" path="res://images/robot016.png" id="14_npdxj"]
+[ext_resource type="Texture2D" uid="uid://chgqdxy6thq1n" path="res://images/robot017.png" id="15_hxvgb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jccr3"]
+size = Vector2(50, 75)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jd3y4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_52xpa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jdgko")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_j4qr3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_j4qr3")
+}],
+"loop": true,
+"name": &"move_left",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_2iwxp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4v6dm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2r3mv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_73x2u")
+}],
+"loop": true,
+"name": &"move_right",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_2r3mv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_jccr3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_jd3y4")
+}],
+"loop": true,
+"name": &"shoot_left",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_h6feu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_npdxj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_hxvgb")
+}],
+"loop": true,
+"name": &"shoot_right",
+"speed": 30.0
+}]
+
+[sub_resource type="AudioStream" id="AudioStream_2r3mv"]
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1968297431]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_52xpa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=373398034]
+shape = SubResource("RectangleShape2D_jccr3")
+
+[node name="Sprites" type="AnimatedSprite2D" parent="." unique_id=1562012758]
+sprite_frames = SubResource("SpriteFrames_jd3y4")
+animation = &"shoot_right"
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=1279812914]
+wait_time = 2.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2109035764]
+stream = SubResource("AudioStream_2r3mv")
+
+[connection signal="animation_looped" from="Sprites" to="." method="_on_sprites_animation_looped"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
